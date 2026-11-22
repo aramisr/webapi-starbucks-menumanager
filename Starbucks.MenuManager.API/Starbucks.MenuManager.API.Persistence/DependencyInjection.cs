@@ -10,7 +10,9 @@ namespace Starbucks.MenuManager.API.Persistence
         public static IServiceCollection AddPersistence(this IServiceCollection services, IConfiguration configuration) 
         {
             services.AddDbContext<StarbucksDbContext>(options => {
-                options.UseSqlite(configuration.GetConnectionString("SqliteDatabase"));
+                //options.UseSqlite(configuration.GetConnectionString("SqliteDatabase"));
+                options.UseNpgsql(configuration.GetConnectionString("PostgresDatabase"))
+                .UseSnakeCaseNamingConvention();
             });
 
             return services;

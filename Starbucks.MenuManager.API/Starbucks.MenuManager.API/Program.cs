@@ -5,6 +5,7 @@ using Core.Mappy.Interfaces;
 using Core.Mappy.Extensions;
 using Starbucks.MenuManager.API.Application.Categories.DTOs;
 using Starbucks.MenuManager.API.Middleware;
+using Microsoft.AspNetCore.Builder;
 
 var builder = WebApplication.CreateBuilder(args);
 var environment = builder.Environment;
@@ -12,28 +13,22 @@ var environment = builder.Environment;
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddSwaggerGen();
 builder.Services.AddApplication();
 builder.Services.AddPersistence(builder.Configuration);
-//builder.Services.AddSwagger();
 
 var app = builder.Build();
 
-//// configure the Http request pipeline
-//if (app.Environment.IsDevelopment())
-//{
-//    app.UseDeveloperExceptionPage();
-//    var provider = app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
-//    app.UseSwagger();
-//    app.UseSwaggerUI(c =>
-//    {
-//        // build a swagger endpoint for each discovered API version
+// configure the Http request pipeline
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
 
-//        foreach (var description in provider.ApiVersionDescriptions)
-//        {
-//            c.SwaggerEndpoint($"/swagger/{description.GroupName}/swagger.json", description.GroupName.ToUpperInvariant());
-//        }
-//    });
-//}
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Menu Manager API v1");
+    });
+}
 
 var mapper = app.Services.GetRequiredService<IMapper>();
 mapper.RegisterMappings(typeof(CategoryMappingProfile).Assembly);

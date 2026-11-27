@@ -11,8 +11,13 @@ namespace Starbucks.MenuManager.API.Persistence
         {
             services.AddDbContext<StarbucksDbContext>(options => {
                 //options.UseSqlite(configuration.GetConnectionString("SqliteDatabase"));
-                options.UseNpgsql(configuration.GetConnectionString("PostgresDatabase"))
-                .UseSnakeCaseNamingConvention();
+                //options.UseNpgsql(configuration.GetConnectionString("PostgresDatabase"))
+                //.UseSnakeCaseNamingConvention();
+                options.UseSqlServer(
+                    configuration.GetConnectionString("SqlAzureDatabase"),
+                    sqlOptions => sqlOptions.EnableRetryOnFailure()
+                )
+               .UseSnakeCaseNamingConvention();
             });
 
             return services;
